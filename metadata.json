@@ -1,0 +1,8 @@
+{
+  "name": "HRIS Dashboard",
+  "description": "A Human Resource Information System dashboard for managing employee records, compliance, payroll, recruitment, benefits, training, and websites, synced in real-time across devices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

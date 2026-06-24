@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reuseable, hardened validators and primitives
+    function isValidId(id) { 
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    }
+
+    function isSignedIn() { 
+      return request.auth != null; 
+    }
+
+    function isOwner(dashboardId) {
+      return isSignedIn() && request.auth.uid == dashboardId;
+    }
+
+    function incoming() { 
+      return request.resource.data; 
+    }
+
+    function existing() { 
+      return resource.data; 
+    }
+
+    // Structural helper function to validate incoming dashboard state
+    function isValidDashboard(data) {
+      return data.uid is string 
+        && data.uid.size() <= 128
+        && data.profile is map
+        && data.profile.name is string
+        && data.profile.name.size() <= 128
+        && data.profile.role is string
+        && data.profile.role.size() <= 128
+        && data.sections is map
+        && data.items is map;
+    }
+
+    match /dashboards/{dashboardId} {
+      // Allow reading and writing for the shared workspace 'shared' or the authenticated owner's space
+      allow read: if dashboardId == 'shared' || isOwner(dashboardId);
+      
+      allow create, update: if (dashboardId == 'shared' || isOwner(dashboardId)) 
+        && isValidId(dashboardId)
+        && isValidDashboard(incoming());
+      
+      allow delete: if isOwner(dashboardId) && dashboardId != 'shared';
+    }
+  }
+}

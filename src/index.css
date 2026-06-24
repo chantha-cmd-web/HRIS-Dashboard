@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;450;500;600;700;800;900&family=Noto+Sans+Khmer:wght@300;450;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Khmer", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+:root {
+  --item-scale: 1.0;
+  --primary: #0f172a;
+  --primary-light: #1e293b;
+  --secondary: #1e3a8a;
+  --accent: #06b6d4;
+  --accent2: #14b8a6;
+  --accent3: #8b5cf6;
+  --bg: #0b1120;
+  --surface: rgba(15, 23, 42, 0.75);
+  --surface-light: rgba(30, 41, 59, 0.6);
+  --text: #ffffff;
+  --text-muted: #cbd5e1;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] {
+  --primary: #ffffff;
+  --primary-light: #f1f5f9;
+  --bg: #f0f2f5;
+  --surface: rgba(255, 255, 255, 0.95);
+  --surface-light: rgba(255, 255, 255, 0.85);
+  --text: #000000;
+  --text-muted: #1e293b;
+  --glass: rgba(0, 0, 0, 0.03);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="sunset"] {
+  --primary: #1c0a2e;
+  --primary-light: #2d1b4e;
+  --bg: #12061f;
+  --secondary: #7c3aed;
+  --accent: #f59e0b;
+  --accent2: #ef4444;
+  --accent3: #ec4899;
+  --text: #ffffff;
+  --text-muted: #d09cf6;
+  --glass: rgba(245, 158, 11, 0.04);
+  --glass-border: rgba(245, 158, 11, 0.15);
+}
+
+[data-theme="forest"] {
+  --primary: #052e16;
+  --primary-light: #14532d;
+  --bg: #022012;
+  --secondary: #15803d;
+  --accent: #22c55e;
+  --accent2: #10b981;
+  --accent3: #a3e635;
+  --text: #ffffff;
+  --text-muted: #a7f3d0;
+  --glass: rgba(34, 197, 94, 0.04);
+  --glass-border: rgba(34, 197, 94, 0.15);
+}
+
+[data-theme="ocean"] {
+  --primary: #0c1929;
+  --primary-light: #1a365d;
+  --bg: #07101e;
+  --secondary: #2563eb;
+  --accent: #38bdf8;
+  --accent2: #2dd4bf;
+  --accent3: #818cf8;
+  --text: #ffffff;
+  --text-muted: #93c5fd;
+  --glass: rgba(56, 189, 248, 0.04);
+  --glass-border: rgba(56, 189, 248, 0.15);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent, #06b6d4);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent2, #14b8a6);
+}
+
+/* Apply variables to document body base fields dynamically */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Force all text to bold for premium bold look */
+body, body * {
+  font-weight: 700 !important;
+}
+
+/* Override lighter weight on specific elements */
+input, select, textarea, button, a {
+  font-weight: 700 !important;
+}
+
+/* Keep small/muted text readable */
+.text-muted, [class*="text-muted"] {
+  font-weight: 700 !important;
+}
+
+input, select, textarea {
+  color-scheme: dark;
+}
+
+[data-theme="light"] input, [data-theme="light"] select {
+  color-scheme: light;
+}

@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "dashboard": {
+      "title": "DashboardState",
+      "description": "Entire state of the HRIS dashboard containing profile settings, visual themes, custom section definitions, and navigation links.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "profile": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "role": { "type": "string" }
+          },
+          "required": ["name", "role"]
+        },
+        "itemScale": { "type": "number" },
+        "theme": { "type": "string" },
+        "backgroundImage": { "type": "string" },
+        "sectionOrder": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sections": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "color": { "type": "string" },
+              "navLabel": { "type": "string" },
+              "navColor": { "type": "string" }
+            },
+            "required": ["id", "title"]
+          }
+        },
+        "items": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "label": { "type": "string" },
+                "url": { "type": "string" },
+                "icon": { "type": "string" },
+                "color": { "type": "string" }
+              },
+              "required": ["id", "label", "url"]
+            }
+          }
+        },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "profile", "sections", "items"]
+    }
+  },
+  "firestore": {
+    "/dashboards/{dashboardId}": {
+      "schema": "dashboard",
+      "description": "Stored dashboard layout and items mapped by dashboard ID (which can be the user's uid, or 'shared')."
+    }
+  }
+}
